@@ -1,0 +1,11 @@
+services:
+  bot:
+    build: .
+    env_file: .env
+    volumes:
+      - ./knowledge_base:/app/knowledge_base
+      - ./index:/app/index
+      - ./logs:/app/logs
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
