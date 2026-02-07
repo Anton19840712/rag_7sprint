@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environment
+venv/
+.venv/
+env/
+
+# Environment variables
+.env
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+nul
+
+# FAISS index (large binary)
+index/*.index
+index/*.faiss
+index/*.pkl
+index/file_hashes.json
+
+# Logs
+logs/*.jsonl
+logs/*.log
+
+# Screenshots (optional, uncomment if needed)
+# screenshots/
