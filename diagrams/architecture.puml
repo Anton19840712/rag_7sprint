@@ -1,0 +1,46 @@
+@startuml architecture
+!theme plain
+
+title Архитектура автообновления базы знаний QuantumForge
+
+skinparam componentStyle rectangle
+
+actor "Администратор" as admin
+database "knowledge_base/" as kb
+component "update_index.py" as updater
+component "Хеш-контроль\n(file_hashes.json)" as hashes
+component "Text Splitter\n(чанки 800/200)" as splitter
+cloud "OpenAI API" as openai
+component "Embedding Model\ntext-embedding-3-small" as embedder
+database "FAISS Index\n(index/)" as faiss
+component "Планировщик\n(Task Scheduler / cron)" as scheduler
+file "logs/update.log" as logs
+
+admin --> kb : Добавление/\nредактирование\nдокументов
+scheduler --> updater : Запуск\nежедневно 06:00
+
+updater --> kb : Сканирование\nфайлов
+updater --> hashes : Проверка\nMD5-хешей
+updater --> splitter : Новые/изменённые\nдокументы
+
+splitter --> embedder : Чанки текста
+embedder --> openai : API-запрос
+openai --> embedder : Векторы (1536d)
+embedder --> faiss : Добавление\nвекторов
+
+updater --> hashes : Обновление\nхешей
+updater --> logs : Запись лога
+
+note right of scheduler
+  Windows: Task Scheduler
+  Docker: cron
+  Периодичность: ежедневно
+end note
+
+note right of splitter
+  chunk_size=800
+  chunk_overlap=200
+  RecursiveCharacterTextSplitter
+end note
+
+@enduml

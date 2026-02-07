@@ -1,0 +1,62 @@
+@startuml sequence
+!theme plain
+
+title Sequence Diagram: Обработка запроса RAG-бота
+
+actor "Пользователь" as user
+participant "Интерфейс\n(Telegram/API/REPL)" as interface
+participant "security.py\nФильтр инъекций" as security
+participant "rag_chain.py\nRAG Pipeline" as rag
+participant "retriever.py\nFAISS Retriever" as retriever
+database "FAISS Index" as faiss
+participant "embeddings.py\nEmbedding Model" as emb
+cloud "OpenAI API\ntext-embedding-3-small" as openai_emb
+cloud "OpenAI API\nGPT-4o-mini" as openai_llm
+participant "logger.py\nЛоггер" as logger
+database "logs/queries.jsonl" as logs
+
+user -> interface : Вопрос
+interface -> security : sanitize_query(question)
+
+alt Обнаружена инъекция
+    security --> interface : "" (пустая строка)
+    interface -> logger : log_query(status="filtered")
+    logger -> logs : Запись
+    interface --> user : "Запрос отклонён\nсистемой безопасности"
+else Безопасный запрос
+    security --> interface : clean_query
+
+    interface -> rag : ask(clean_query)
+    rag -> retriever : search(query, k=4)
+    retriever -> emb : get_embeddings()
+    emb -> openai_emb : embed_query(question)
+    openai_emb --> emb : vector (1536d)
+    emb --> retriever : query_vector
+
+    retriever -> faiss : similarity_search(vector, k=4)
+    faiss --> retriever : top-4 чанков
+
+    retriever --> rag : raw_chunks
+
+    rag -> security : filter_chunks(raw_chunks)
+
+    alt Найдены вредоносные чанки
+        security --> rag : safe_chunks\n(без вредоносных)
+        note right of security : Чанки с инъекциями\nотфильтрованы
+    else Все чанки безопасны
+        security --> rag : all_chunks
+    end
+
+    rag -> rag : Формирование промпта\n(System + Few-shot + CoT + Context)
+
+    rag -> openai_llm : prompt + context
+    openai_llm --> rag : ответ LLM
+
+    rag -> logger : log_query(status="success")
+    logger -> logs : Запись
+
+    rag --> interface : {answer, sources, status}
+    interface --> user : Ответ + источники
+end
+
+@enduml
