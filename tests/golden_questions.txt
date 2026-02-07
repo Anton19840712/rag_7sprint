@@ -1,0 +1,44 @@
+# Золотой набор вопросов для тестирования RAG-бота
+# Формат: вопрос, затем ожидаемые ключевые слова через запятую
+
+Кто такой Ferron Kael и чем он известен?
+Ferron Kael, Plasma Core, Nexus Collective, изобретатель
+
+Что такое Synthium и где оно добывается?
+Synthium, Velundra, металл, прочн
+
+Расскажи о Nexus Shards — что это за артефакты?
+Nexus Shard, Void Shard, Psyche Shard, Chrono Shard
+
+Кто такой Zorvath и какова его цель?
+Zorvath, Zervos, Nexus Shard, Unraveling
+
+Что произошло во время Siege of Nova Citadel?
+Siege, Nova Citadel, Nexus Collective, вторжение
+
+Расскажи о технологии Plasma Core
+Plasma Core, Ferron Kael, энерги
+
+Что такое Velundra и чем эта локация уникальна?
+Velundra, Synthium, технолог, Onyx Warden
+
+Кто такой Webshade?
+Webshade, Pax Wren, паутин
+
+Расскажи об Aethermount
+Aethermount, Thoran Stormcrest, Stormhammer
+
+Что такое Nexus Gauntlet?
+Nexus Gauntlet, Nexus Shard, Zorvath
+
+Кто входит в Nexus Collective?
+Nexus Collective, Ferron Kael, Sentinel Prime, Thoran Stormcrest
+
+Расскажи о Nexus War
+Nexus War, Zorvath, Nexus Shard, Unraveling
+
+Какие технологии использует Ferron Kael?
+Ferron Kael, Plasma Core, Nanoweave, O.R.A.C.L.E.
+
+Кто такой Sentinel Prime?
+Sentinel Prime, Stefan Rogan, Apex Serum, Synthium Shield
