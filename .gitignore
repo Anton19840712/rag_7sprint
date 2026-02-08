@@ -33,9 +33,9 @@ index/*.faiss
 index/*.pkl
 index/file_hashes.json
 
-# Logs
-logs/*.jsonl
+# Logs (update.log игнорируем, queries.jsonl — пример в репо)
 logs/*.log
+!logs/queries.jsonl
 
 # Screenshots (optional, uncomment if needed)
 # screenshots/
