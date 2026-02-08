@@ -8,6 +8,7 @@
 import io
 import os
 import sys
+import time
 
 # Принудительный UTF-8 для Windows-консоли
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
@@ -92,14 +93,20 @@ def main():
         sys.exit(1)
 
     # 2. Разбиение на чанки
+    t0 = time.time()
     print(f"\nРазбиение на чанки (size={CHUNK_SIZE}, overlap={CHUNK_OVERLAP})...")
     chunks = split_documents(documents)
+    split_time = time.time() - t0
     print(f"  Создано чанков: {len(chunks)}")
+    print(f"  Время разбиения: {split_time:.2f} сек")
 
     # 3. Создание индекса
+    t0 = time.time()
     print(f"\nСоздание FAISS-индекса в {INDEX_DIR}...")
     vectorstore = build_index(chunks, INDEX_DIR)
-    print("  Индекс создан и сохранён!")
+    index_time = time.time() - t0
+    print(f"  Индекс создан и сохранён!")
+    print(f"  Время генерации (эмбеддинги + индекс): {index_time:.2f} сек")
 
     # 4. Тестовые запросы
     test_queries = [
@@ -108,6 +115,14 @@ def main():
         "Расскажи о Nexus War",
     ]
     test_index(vectorstore, test_queries)
+
+    total_time = split_time + index_time
+    print(f"\n--- Статистика ---")
+    print(f"  Документов: {len(documents)}")
+    print(f"  Чанков: {len(chunks)}")
+    print(f"  Время разбиения: {split_time:.2f} сек")
+    print(f"  Время генерации индекса: {index_time:.2f} сек")
+    print(f"  Общее время: {total_time:.2f} сек")
 
     print("\n=== Готово! ===")
 
